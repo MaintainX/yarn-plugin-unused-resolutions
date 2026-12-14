@@ -441,7 +441,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@yarnpkg/core@npm:^4.4.4, @yarnpkg/core@npm:^4.7.0, @yarnpkg/core@npm:^4.9.3":
+"@yarnpkg/core@npm:4.9.3":
   version: 4.9.3
   resolution: "@yarnpkg/core@npm:4.9.3"
   dependencies:
@@ -472,6 +472,40 @@ __metadata:
     treeify: "npm:^1.1.0"
     tslib: "npm:^2.4.0"
   checksum: 10c0/3970cdf1b12e72eef9d8f286296a6f1892e17e9c11156f0f1a9f769084318176de4fc628023bfd141f36bb1a8d08b165fe39aa291bbdc538e5d06c5ba9161f2c
+  languageName: node
+  linkType: hard
+
+"@yarnpkg/core@patch:@yarnpkg/core@npm%3A4.9.3#~/.yarn/patches/@yarnpkg-core-npm-4.9.3-8419216f66.patch":
+  version: 4.9.3
+  resolution: "@yarnpkg/core@patch:@yarnpkg/core@npm%3A4.9.3#~/.yarn/patches/@yarnpkg-core-npm-4.9.3-8419216f66.patch::version=4.9.3&hash=ce8e15"
+  dependencies:
+    "@arcanis/slice-ansi": "npm:^1.1.1"
+    "@types/semver": "npm:^7.1.0"
+    "@types/treeify": "npm:^1.0.0"
+    "@yarnpkg/fslib": "npm:^3.1.5"
+    "@yarnpkg/libzip": "npm:^3.2.2"
+    "@yarnpkg/parsers": "npm:^3.1.0"
+    "@yarnpkg/shell": "npm:^4.1.4"
+    camelcase: "npm:^5.3.1"
+    chalk: "npm:^4.1.2"
+    ci-info: "npm:^4.0.0"
+    clipanion: "npm:^4.0.0-rc.2"
+    cross-spawn: "npm:^7.0.3"
+    diff: "npm:^5.1.0"
+    dotenv: "npm:^16.3.1"
+    es-toolkit: "npm:^1.39.7"
+    fast-glob: "npm:^3.2.2"
+    got: "npm:^11.7.0"
+    hpagent: "npm:^1.2.0"
+    micromatch: "npm:^4.0.2"
+    p-limit: "npm:^2.2.0"
+    semver: "npm:^7.8.5"
+    strip-ansi: "npm:^6.0.0"
+    tar: "npm:^7.5.3"
+    tinylogic: "npm:^2.0.0"
+    treeify: "npm:^1.1.0"
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/7eab596861434c0faadf5c096fa2a6ee5c3b55aed79f673edd5aca746b27fc9371afce89c07e24134f0602ac286a87bf564d102e4c38caa7e5805a8e2106b588
   languageName: node
   linkType: hard
 

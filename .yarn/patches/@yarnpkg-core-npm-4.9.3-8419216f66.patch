@@ -1,0 +1,53 @@
+diff --git a/lib/tgzUtils.js b/lib/tgzUtils.js
+index 9f6d3bc46599761aafe7a79d00ed47a577d265f9..74788660930bd5267ae4b2d146331ef2c92f8ef4 100644
+--- a/lib/tgzUtils.js
++++ b/lib/tgzUtils.js
+@@ -88,24 +88,8 @@ async function convertToZip(tgz, opts = {}) {
+     return new libzip_1.ZipFS(tmpFile, { level: opts.compressionLevel });
+ }
+ async function* parseTar(tgz) {
+-    const parser = new tar.Parser();
+-    const passthrough = new stream_1.PassThrough({ objectMode: true, autoDestroy: true, emitClose: true });
+-    parser.on(`entry`, (entry) => {
+-        passthrough.write(entry);
+-    });
+-    parser.on(`error`, error => {
+-        passthrough.destroy(error);
+-    });
+-    parser.on(`close`, () => {
+-        if (!passthrough.destroyed) {
+-            passthrough.end();
+-        }
+-    });
+-    parser.end(tgz);
+-    for await (const entry of passthrough) {
+-        const it = entry;
+-        yield it;
+-        it.resume();
++    for await (const entry of tar.entries(tgz)) {
++        yield entry;
+     }
+ }
+ async function extractArchiveTo(tgz, targetFs, { stripComponents = 0, prefixPath = fslib_1.PortablePath.dot } = {}) {
+@@ -145,7 +129,7 @@ async function extractArchiveTo(tgz, targetFs, { stripComponents = 0, prefixPath
+             case `File`:
+                 {
+                     targetFs.mkdirpSync(fslib_1.ppath.dirname(mappedPath), { chmod: 0o755, utimes: [fslib_1.constants.SAFE_TIME, fslib_1.constants.SAFE_TIME] });
+-                    targetFs.writeFileSync(mappedPath, await miscUtils.bufferStream(entry), { mode });
++                    targetFs.writeFileSync(mappedPath, await miscUtils.bufferStream(stream_1.Readable.fromWeb(entry.body)), { mode });
+                     targetFs.utimesSync(mappedPath, fslib_1.constants.SAFE_TIME, fslib_1.constants.SAFE_TIME);
+                 }
+                 break;
+diff --git a/package.json b/package.json
+index 8e3c6ec865ab39e3e2047284f37a0103e984d498..1a6a7da11869fcf62cf36f7e4346e48cdfe8593d 100644
+--- a/package.json
++++ b/package.json
+@@ -33,7 +33,7 @@
+     "p-limit": "^2.2.0",
+     "semver": "^7.8.5",
+     "strip-ansi": "^6.0.0",
+-    "tar": "^7.5.3",
++    "tar": "^8.0.2",
+     "tinylogic": "^2.0.0",
+     "treeify": "^1.1.0",
+     "tslib": "^2.4.0"

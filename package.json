@@ -28,6 +28,7 @@
     "typescript": "6.0.3"
   },
   "resolutions": {
+    "@yarnpkg/core": "patch:@yarnpkg/core@npm%3A4.9.3#~/.yarn/patches/@yarnpkg-core-npm-4.9.3-8419216f66.patch",
     "@yarnpkg/core/tar": "^8.0.2",
     "cacache/glob": "^14.0.6"
   },
