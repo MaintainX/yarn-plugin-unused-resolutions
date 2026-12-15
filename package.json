@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
-    "@yarnpkg/builder": "4.2.3",
+    "@yarnpkg/builder": "4.2.4",
     "husky": "9.1.7",
     "prettier": "3.8.3",
     "prettier-plugin-organize-imports": "4.3.0",
@@ -32,5 +32,5 @@
     "@yarnpkg/core/tar": "^8.0.2",
     "cacache/glob": "^14.0.6"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }
